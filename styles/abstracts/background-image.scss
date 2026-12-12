@@ -18,7 +18,8 @@
 				}
 				@if $filter-direction {
 					@if map.has-key($map-for-directions, $filter-direction) {
-						background-image: linear-gradient(map.get($map-for-directions, $filter-direction), $color-list),
+						background-image:
+							linear-gradient(map.get($map-for-directions, $filter-direction), $color-list),
 							url($image-url);
 					} @else {
 						@if list.index("deg", math.unit($filter-direction)) {

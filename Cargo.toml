@@ -28,6 +28,6 @@ tera = { version = "2.4.0", features = ["glob_fs"] }
 tokio = { version = "1.35.1", features = ["full"] }
 toml = "1.1.6"
 tower = "0.5.2"
-tower-http = { version = "0.7.1", features = ["fs", "trace"] }
+tower-http = { version = "0.7.1", features = ["fs", "normalize-path", "trace"] }
 tracing = "0.1.40"
 tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }

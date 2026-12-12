@@ -2,14 +2,14 @@
 
 ## Main crates
 
--   [axum](https://docs.rs/axum/latest/axum)
--   [askama](https://docs.rs/askama/latest/askama)
--   [tera](https://keats.github.io/tera)
+- [axum](https://docs.rs/axum/latest/axum)
+- [askama](https://docs.rs/askama/latest/askama)
+- [tera](https://keats.github.io/tera)
 
 ### Requirements
 
--   Cargo 1.85.0
--   rustc 1.85.0
+- Cargo 1.85.0
+- rustc 1.85.0
 
 ### Installation
 
@@ -19,7 +19,7 @@
 SERVER="0.0.0.0:9000"
 ```
 
--   Install `rust`
+- Install `rust`
 
 ```bash
 pacman -S rustup
@@ -28,26 +28,26 @@ rustup default stable
 cargo install cargo-watch
 ```
 
--   Install `rustfmt` and `rust-analyzer`
+- Install `rustfmt` and `rust-analyzer`
 
 ```bash
 rustup component add rust-analyzer
 rustup component add rustfmt
 ```
 
--   Install `pnpm`
+- Install `pnpm`
 
 ```bash
 npm install --global pnpm
 ```
 
--   Setup node version manager environment
+- Setup node version manager environment
 
 ```bash
 nvm use # or nvm install
 ```
 
--   `Tera` formatting
+- `Tera` formatting
 
 ```bash
 sudo pacman -S python-pipx
@@ -56,7 +56,7 @@ pipx install djlint
 
 ### Scripts
 
--   Development server
+- Development server
 
 ```bash
 pnpm run dev
@@ -65,7 +65,7 @@ pnpm run dev:css
 
 ### Dockerfile
 
--   Install docker
+- Install docker
 
 ```bash
 sudo pacman -Syu
@@ -84,7 +84,7 @@ docker-compose --version
 
 ```
 
--   Build and run container
+- Build and run container
 
 ```bash
 docker build -t container-name .

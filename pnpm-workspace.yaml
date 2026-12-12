@@ -1,5 +1,3 @@
 allowBuilds:
-    chromedriver: false
-onlyBuiltDependencies:
-    - chromedriver
-    - cypress
+    "@parcel/watcher": true
+onlyBuiltDependencies: []

@@ -66,6 +66,9 @@ export default defineConfig((env) => {
                                 `,
 								api: "modern-compiler",
 								implementation: sass,
+								sassOptions: {
+									silenceDeprecations: ["if-function"],
+								},
 							},
 						},
 					],

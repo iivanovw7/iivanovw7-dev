@@ -20,29 +20,29 @@ _Note: This technical note was built and reviewed with the assistance of a human
 
 ### Table of contents <a name="toc"></a>
 
--   <a href="#The Core Dilemma: Separating Responsibilities in Interactive Applications">The Core Dilemma: Separating Responsibilities in Interactive Applications</a>
--   <a href="#The Calculator Problem: Why Coupling Breaks Down">The Calculator Problem: Why Coupling Breaks Down</a>
--   <a href="#Deconstructing the MVC Pattern">Deconstructing the MVC Pattern</a>
-    -   <a href="#The Real-World Analogy: The Bank and ATM">The Real-World Analogy: The Bank and ATM</a>
-    -   <a href="#Core Responsibilities of M, V, and C">Core Responsibilities of M, V, and C</a>
-    -   <a href="#MVC Is a Pattern, Not a Rigid Framework">MVC Is a Pattern, Not a Rigid Framework</a>
--   <a href="#Classic Client-Server MVC (Node.js & Express)">Classic Client-Server MVC (Node.js & Express)</a>
-    -   <a href="#The Model Layer (Domain Logic & In-Memory Store)">The Model Layer (Domain Logic & In-Memory Store)</a>
-    -   <a href="#The View Layer (Server Templates & Safe Event Binding)">The View Layer (Server Templates & Safe Event Binding)</a>
-    -   <a href="#The Controller Layer (HTTP Orchestration)">The Controller Layer (HTTP Orchestration)</a>
-    -   <a href="#Handling Errors and Alternative Views">Handling Errors and Alternative Views</a>
-    -   <a href="#Multi-Client Adaptability: HTML, REST, GraphQL, and SOAP">Multi-Client Adaptability: HTML, REST, GraphQL, and SOAP</a>
-    -   <a href="#Production Considerations: Security, Transactions, and Layering">Production Considerations: Security, Transactions, and Layering</a>
--   <a href="#MVC on the Modern Frontend (TypeScript)">MVC on the Modern Frontend (TypeScript)</a>
-    -   <a href="#Technique 1: Controller as Pure Mediator (Decoupled Flow)">Technique 1: Controller as Pure Mediator (Decoupled Flow)</a>
-    -   <a href="#Technique 2: Model Notifies View (Observer Pattern)">Technique 2: Model Notifies View (Observer Pattern)</a>
-    -   <a href="#Technique 3: Dependency Injection and Component Assembly">Technique 3: Dependency Injection and Component Assembly</a>
--   <a href="#Exploring the Broader MV* Family: MVVM">Exploring the Broader MV\* Family: MVVM</a>
-    -   <a href="#Model-View-ViewModel (MVVM) and Its Origins">Model-View-ViewModel (MVVM) and Its Origins</a>
-    -   <a href="#Declarative Data Binding and the ViewModel Abstraction">Declarative Data Binding and the ViewModel Abstraction</a>
-    -   <a href="#Vue.js: An MVVM-Inspired Implementation">Vue.js: An MVVM-Inspired Implementation</a>
-    -   <a href="#When to Choose MVC vs MVVM">When to Choose MVC vs MVVM</a>
--   <a href="#Summary & Key Takeaways">Summary & Key Takeaways</a>
+- <a href="#The Core Dilemma: Separating Responsibilities in Interactive Applications">The Core Dilemma: Separating Responsibilities in Interactive Applications</a>
+- <a href="#The Calculator Problem: Why Coupling Breaks Down">The Calculator Problem: Why Coupling Breaks Down</a>
+- <a href="#Deconstructing the MVC Pattern">Deconstructing the MVC Pattern</a>
+    - <a href="#The Real-World Analogy: The Bank and ATM">The Real-World Analogy: The Bank and ATM</a>
+    - <a href="#Core Responsibilities of M, V, and C">Core Responsibilities of M, V, and C</a>
+    - <a href="#MVC Is a Pattern, Not a Rigid Framework">MVC Is a Pattern, Not a Rigid Framework</a>
+- <a href="#Classic Client-Server MVC (Node.js & Express)">Classic Client-Server MVC (Node.js & Express)</a>
+    - <a href="#The Model Layer (Domain Logic & In-Memory Store)">The Model Layer (Domain Logic & In-Memory Store)</a>
+    - <a href="#The View Layer (Server Templates & Safe Event Binding)">The View Layer (Server Templates & Safe Event Binding)</a>
+    - <a href="#The Controller Layer (HTTP Orchestration)">The Controller Layer (HTTP Orchestration)</a>
+    - <a href="#Handling Errors and Alternative Views">Handling Errors and Alternative Views</a>
+    - <a href="#Multi-Client Adaptability: HTML, REST, GraphQL, and SOAP">Multi-Client Adaptability: HTML, REST, GraphQL, and SOAP</a>
+    - <a href="#Production Considerations: Security, Transactions, and Layering">Production Considerations: Security, Transactions, and Layering</a>
+- <a href="#MVC on the Modern Frontend (TypeScript)">MVC on the Modern Frontend (TypeScript)</a>
+    - <a href="#Technique 1: Controller as Pure Mediator (Decoupled Flow)">Technique 1: Controller as Pure Mediator (Decoupled Flow)</a>
+    - <a href="#Technique 2: Model Notifies View (Observer Pattern)">Technique 2: Model Notifies View (Observer Pattern)</a>
+    - <a href="#Technique 3: Dependency Injection and Component Assembly">Technique 3: Dependency Injection and Component Assembly</a>
+- <a href="#Exploring the Broader MV* Family: MVVM">Exploring the Broader MV\* Family: MVVM</a>
+    - <a href="#Model-View-ViewModel (MVVM) and Its Origins">Model-View-ViewModel (MVVM) and Its Origins</a>
+    - <a href="#Declarative Data Binding and the ViewModel Abstraction">Declarative Data Binding and the ViewModel Abstraction</a>
+    - <a href="#Vue.js: An MVVM-Inspired Implementation">Vue.js: An MVVM-Inspired Implementation</a>
+    - <a href="#When to Choose MVC vs MVVM">When to Choose MVC vs MVVM</a>
+- <a href="#Summary & Key Takeaways">Summary & Key Takeaways</a>
 
 ---
 
@@ -54,11 +54,11 @@ The **MV\*** family of architectural patterns (`MVC`, `MVP`, `MVVM`) focuses on 
 
 To establish clear architectural boundaries, it helps to distinguish the primary layers of an application:
 
--   **Domain Logic:** Rules and behaviors fundamental to the business domain itself (e.g., pricing calculations, order validation, eligibility checks, transaction policies, and shopping cart operations).
--   **Domain Model:** Entities, value objects, and business rules that model the core problem space independently of how data is stored or displayed.
--   **Application Logic:** Coordinates use cases, orchestrates transactions, invokes domain operations, and dispatches external events.
--   **Presentation Logic:** Formats data for visual rendering, manages UI display state (e.g., active tabs, accordion toggles, or loading spinners), and captures user input.
--   **Infrastructure:** Technical mechanisms that support the system without defining business rules (e.g., database drivers, password hashing algorithms, network transports, third-party payment gateways, and file storage).
+- **Domain Logic:** Rules and behaviors fundamental to the business domain itself (e.g., pricing calculations, order validation, eligibility checks, transaction policies, and shopping cart operations).
+- **Domain Model:** Entities, value objects, and business rules that model the core problem space independently of how data is stored or displayed.
+- **Application Logic:** Coordinates use cases, orchestrates transactions, invokes domain operations, and dispatches external events.
+- **Presentation Logic:** Formats data for visual rendering, manages UI display state (e.g., active tabs, accordion toggles, or loading spinners), and captures user input.
+- **Infrastructure:** Technical mechanisms that support the system without defining business rules (e.g., database drivers, password hashing algorithms, network transports, third-party payment gateways, and file storage).
 
 **Model-View-Controller (MVC)** originated in 1978 through Trygve Reenskaug's work on Smalltalk at Xerox PARC. Its original purpose was to structure interactive desktop applications by separating the underlying information representation from user interaction and visual display. As software evolved from desktop GUIs to server-rendered web applications and modern single-page applications (SPAs), MVC branched into several distinct architectural styles.
 
@@ -100,9 +100,9 @@ Because the mathematical routines are intertwined with DOM queries and button li
 
 When presentation is cleanly decoupled from business rules:
 
--   The **Domain Model** remains an isolated mathematical engine that knows nothing about buttons, HTML, or CSS.
--   The **UI Layers** (both legacy and modern) capture user interactions and translate them into domain calls.
--   An intermediary (the **Controller** or application coordinator) routes interactions between the presentation layer and the domain model without tightly coupling them together.
+- The **Domain Model** remains an isolated mathematical engine that knows nothing about buttons, HTML, or CSS.
+- The **UI Layers** (both legacy and modern) capture user interactions and translate them into domain calls.
+- An intermediary (the **Controller** or application coordinator) routes interactions between the presentation layer and the domain model without tightly coupling them together.
 
 ---
 
@@ -124,9 +124,9 @@ A classic analogy for understanding MVC is visiting a physical bank branch or op
 
 <p align="right">(<a href="#toc">back to contents</a>)</p>
 
--   **Model (M):** Represents application data, domain entities, and business operations. Depending on the architecture, it may coordinate persistence, enforce domain invariants, and expose state to other application components. It should remain independent of presentation concerns.
--   **View (V):** Renders data provided to it into a visual or structural format (HTML, server templates, canvas, native widgets) and captures user input. Contains presentation logic only, never core business rules.
--   **Controller (C):** Primarily handles request orchestration and delegates business operations to appropriate application or domain components. It parses inputs, performs basic request validation, invokes domain actions, and selects the appropriate View or response format. Business rules should not be duplicated across controllers.
+- **Model (M):** Represents application data, domain entities, and business operations. Depending on the architecture, it may coordinate persistence, enforce domain invariants, and expose state to other application components. It should remain independent of presentation concerns.
+- **View (V):** Renders data provided to it into a visual or structural format (HTML, server templates, canvas, native widgets) and captures user input. Contains presentation logic only, never core business rules.
+- **Controller (C):** Primarily handles request orchestration and delegates business operations to appropriate application or domain components. It parses inputs, performs basic request validation, invokes domain actions, and selects the appropriate View or response format. Business rules should not be duplicated across controllers.
 
 ---
 
@@ -136,9 +136,9 @@ A classic analogy for understanding MVC is visiting a physical bank branch or op
 
 It is important to recognize that MVC is an architectural concept, not a monolithic framework rulebook. Different ecosystems interpret and implement the pattern according to their platform constraints:
 
--   **Smalltalk MVC (Desktop):** In classic Smalltalk MVC implementations, Views commonly observe Model changes through an Observer-style mechanism, while Controllers interpret user gestures and translate them into application operations.
--   **Web Application MVC (Server-Side):** Exemplified by Express, Ruby on Rails, Django, and ASP.NET. Because HTTP is stateless and request-driven, the Controller receives the HTTP request, queries the Model, feeds the data to a View template, and returns HTML. The View never observes the Model over a persistent connection.
--   **Frontend Component MVC (Client-Side):** In SPAs, controllers often act as mediators between DOM events and reactive client models, or components leverage dedicated state stores.
+- **Smalltalk MVC (Desktop):** In classic Smalltalk MVC implementations, Views commonly observe Model changes through an Observer-style mechanism, while Controllers interpret user gestures and translate them into application operations.
+- **Web Application MVC (Server-Side):** Exemplified by Express, Ruby on Rails, Django, and ASP.NET. Because HTTP is stateless and request-driven, the Controller receives the HTTP request, queries the Model, feeds the data to a View template, and returns HTML. The View never observes the Model over a persistent connection.
+- **Frontend Component MVC (Client-Side):** In SPAs, controllers often act as mediators between DOM events and reactive client models, or components leverage dedicated state stores.
 
 The historic slogan **"Fat Model, Skinny Controller"** became popular during the early days of Ruby on Rails to discourage putting database queries and business calculations inside controllers. However, in larger enterprise architectures, cramming all business rules, persistence logic, and query logic into Active Record models leads to unwieldy God Objects. Modern practice favors layered designs where controllers remain thin, delegating to focused domain entities, application use-case services, and repository abstractions.
 
@@ -458,10 +458,10 @@ These interfaces can reuse the same domain and application logic, although their
 
 While the example above demonstrates classic client-server MVC, a production-grade system introduces several crucial layers:
 
--   **Persistence & Transactions:** In-memory arrays disappear upon server restart. Production models delegate persistence to database repositories using transactions to ensure atomicity during concurrent operations.
--   **CSRF Protection:** State-changing requests authenticated through cookies require appropriate anti-forgery protections. Depending on the application architecture, this may involve CSRF tokens, appropriately configured SameSite cookies, origin validation, or a combination of these mechanisms.
--   **Authentication & Authorization:** Controllers typically run after authentication middlewares, verifying that the requesting user possesses the permissions required to execute the action.
--   **Centralized Error Handling:** Rather than catching errors individually in every controller method, unhandled exceptions are forwarded to centralized Express error middleware (`(err, req, res, next) => ...`) which logs internal diagnostics and prevents leaking sensitive stack traces to clients.
+- **Persistence & Transactions:** In-memory arrays disappear upon server restart. Production models delegate persistence to database repositories using transactions to ensure atomicity during concurrent operations.
+- **CSRF Protection:** State-changing requests authenticated through cookies require appropriate anti-forgery protections. Depending on the application architecture, this may involve CSRF tokens, appropriately configured SameSite cookies, origin validation, or a combination of these mechanisms.
+- **Authentication & Authorization:** Controllers typically run after authentication middlewares, verifying that the requesting user possesses the permissions required to execute the action.
+- **Centralized Error Handling:** Rather than catching errors individually in every controller method, unhandled exceptions are forwarded to centralized Express error middleware (`(err, req, res, next) => ...`) which logs internal diagnostics and prevents leaking sensitive stack traces to clients.
 
 ---
 
@@ -738,9 +738,9 @@ While MVC originated in desktop computing and became the standard for server-sid
 
 In MVVM:
 
--   **Model:** Represents application data, domain entities, and business operations.
--   **View:** The visual structure and user interface (defined in XAML, HTML templates, or JSX).
--   **ViewModel:** An abstraction of the View that exposes presentation state, computed properties, and executable commands. It transforms domain data into display-ready information and coordinates presentation-related operations without depending on concrete UI controls or rendering technologies.
+- **Model:** Represents application data, domain entities, and business operations.
+- **View:** The visual structure and user interface (defined in XAML, HTML templates, or JSX).
+- **ViewModel:** An abstraction of the View that exposes presentation state, computed properties, and executable commands. It transforms domain data into display-ready information and coordinates presentation-related operations without depending on concrete UI controls or rendering technologies.
 
 ```
 +----------+      Declarative Data Binding      +---------------+                +-----------+
@@ -757,9 +757,9 @@ In MVVM:
 
 A common characteristic of MVVM frameworks is **declarative data binding**, which can be implemented using one-way or two-way synchronization:
 
--   The **ViewModel** exposes presentation state, computed values, and actions.
--   The **framework's binding engine** coordinates synchronization between the View and the ViewModel.
--   When the user modifies an input field, the bound ViewModel property updates. Conversely, when asynchronous background operations update ViewModel state, the corresponding UI controls reactively update without manual DOM querying or text assignment.
+- The **ViewModel** exposes presentation state, computed values, and actions.
+- The **framework's binding engine** coordinates synchronization between the View and the ViewModel.
+- When the user modifies an input field, the bound ViewModel property updates. Conversely, when asynchronous background operations update ViewModel state, the corresponding UI controls reactively update without manual DOM querying or text assignment.
 
 Historically, libraries such as **Knockout.js** popularized the MVVM pattern in web development by providing observable properties, declarative bindings, and computed values. In contemporary web ecosystems, frameworks like **Vue.js** embody MVVM-inspired ergonomics.
 

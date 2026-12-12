@@ -1,8 +1,10 @@
 use crate::config::{CONFIG, ENV, TERA};
 use crate::handlers;
 use crate::types::config::AppState;
-use axum::{routing::get, Router};
+use axum::{routing::get, Router, ServiceExt};
 use std::sync::Arc;
+use tower::Layer;
+use tower_http::normalize_path::NormalizePathLayer;
 use tower_http::services::ServeDir;
 use tracing_subscriber::{fmt, layer::SubscriberExt, util::SubscriberInitExt, EnvFilter};
 
@@ -64,13 +66,18 @@ pub async fn server() -> anyhow::Result<()> {
         .fallback(get(handlers::error::not_found_error))
         .with_state(app_state);
 
+    let app = NormalizePathLayer::trim_trailing_slash().layer(router);
+
     let listener = tokio::net::TcpListener::bind(&ENV.server).await.unwrap();
 
     tracing::debug!("Router initialized, now listening on port {}", &ENV.server);
 
-    axum::serve(listener, router.into_make_service())
-        .await
-        .unwrap();
+    axum::serve(
+        listener,
+        ServiceExt::<axum::extract::Request>::into_make_service(app),
+    )
+    .await
+    .unwrap();
 
     Ok(())
 }
