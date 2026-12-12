@@ -14,5 +14,8 @@
 /e2e/reports
 /e2e/screenshots
 
+/playwright-report
+/test-results
+
 /reports
 /screenshots

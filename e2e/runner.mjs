@@ -1,6 +1,7 @@
 import { spawn } from "child_process";
-import cypress from "cypress";
 import waitOn from "wait-on";
+
+const WAIT_ON_TIMEOUT = 60000;
 
 const processes = {
 	build: null,
@@ -25,9 +26,9 @@ const processes = {
  *		or rejects if it fails.
  */
 async function startServerBuild() {
-	processes.build = spawn("pnpm", ["run", "build:server"], {
+	processes.build = spawn("cargo", ["build", "--release"], {
 		cwd: process.cwd(),
-		shell: true,
+		shell: false,
 		stdio: "inherit",
 	});
 
@@ -54,9 +55,9 @@ async function startServerBuild() {
  *	@returns {Promise<void>} A promise that resolves once the server process is spawned.
  */
 async function startServer() {
-	processes.server = spawn("pnpm", ["run", "build:run"], {
+	processes.server = spawn("cargo", ["run"], {
 		cwd: process.cwd(),
-		shell: true,
+		shell: false,
 		stdio: "inherit",
 	});
 
@@ -78,26 +79,40 @@ function stopServer() {
 }
 
 /**
- *	Runs Cypress end-to-end tests, waits for the server to be available.
+ *	Runs Playwright end-to-end tests, waits for the server to be available.
  *	Finally, stops the server regardless of test outcome.
  *	@async
  *	@returns {Promise<number>} The exit code (0 for success, 1 for failure).
  */
-async function runCypressTests() {
+async function runPlaywrightTests() {
 	await waitOn({
 		delay: 1000,
 		interval: 1000,
 		log: true,
 		resources: ["http://localhost:8080"],
 		tcpTimeout: 1000,
-		timeout: 60000,
+		timeout: WAIT_ON_TIMEOUT,
 	});
 
-	const results = await cypress.run();
+	const testProcess = spawn("pnpm", ["exec", "playwright", "test"], {
+		cwd: process.cwd(),
+		shell: true,
+		stdio: "inherit",
+	});
+
+	const exitCode = await new Promise((resolve) => {
+		testProcess.on("close", (code) => {
+			resolve(code ?? 1);
+		});
+
+		testProcess.on("error", () => {
+			resolve(1);
+		});
+	});
 
 	stopServer();
 
-	return results.totalFailed ? 1 : 0;
+	return exitCode;
 }
 
 ["SIGINT", "SIGUSR1", "SIGUSR2", "SIGTERM"].forEach((eventType) => {
@@ -111,7 +126,7 @@ try {
 	await startServerBuild();
 	await startServer();
 
-	processes.exitCode = await runCypressTests();
+	processes.exitCode = await runPlaywrightTests();
 } catch (error) {
 	console.error("An error occurred during E2E test execution:", error.message);
 	processes.exitCode = 1;
