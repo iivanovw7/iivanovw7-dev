@@ -1,4 +1,4 @@
-import eslintImport from "eslint-plugin-import";
+import eslintImport from "eslint-plugin-import-x";
 import jsdoc from "eslint-plugin-jsdoc";
 import n from "eslint-plugin-n";
 import nodeImport from "eslint-plugin-node-import";

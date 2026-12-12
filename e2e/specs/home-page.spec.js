@@ -22,11 +22,13 @@ test.describe("[Home] page", () => {
 		await expect(navbar).toBeVisible();
 
 		const terminalLink = page.locator(Selectors.common.linkIcon("terminal")).first();
+
 		await expect(terminalLink).toBeAttached();
 		await expect(terminalLink).toHaveAttribute("href", "/");
 		await expect(terminalLink).toHaveAttribute("target", "_self");
 
 		const githubLink = page.locator(Selectors.common.linkIcon("github")).first();
+
 		await expect(githubLink).toBeAttached();
 		await expect(githubLink).toHaveAttribute("href", "https://github.com/iivanovw7/iivanovw7-dev");
 		await expect(githubLink).toHaveAttribute("target", "_blank");
@@ -54,6 +56,7 @@ test.describe("[Home] page", () => {
 			.locator(Selectors.common.linkIcon());
 
 		await expect(socialLinks.first()).toBeVisible();
+
 		expect(await socialLinks.count()).toBeGreaterThan(4);
 	});
 

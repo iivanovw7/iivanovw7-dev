@@ -10,7 +10,7 @@ anyhow = "1.0.79"
 axum = { version = "0.8.3", features = ["multipart"] }
 axum-extra = "0.12.6"
 chrono = "0.4.40"
-dotenv = "0.15.0"
+dotenvy = "0.15.7"
 envy = "0.4.2"
 gray_matter = "0.3.2"
 http = "1.0.0"
